@@ -36,28 +36,38 @@ export default function Termin() {
 
   return (
     <div>
-      <section className="relative pt-32 md:pt-44">
+      <section className="relative pt-28 md:pt-40" data-testid="termin-hero">
         <div className="container-wide">
           <div className="grid items-end gap-12 lg:grid-cols-12">
             <div className="lg:col-span-7">
               <Reveal>
-                <p className="eyebrow">Termin anfragen · Münsterland</p>
-                <h1 className="mt-6 font-display text-[44px] leading-[1.02] tracking-tight sm:text-6xl lg:text-7xl text-balance">
-                  Ein <span className="italic text-muted-foreground">unverbindlicher</span> Termin.<br /> Ein neuer Blick auf Ihr Zuhause.
+                <p className="eyebrow-serif">Termin anfragen — Münsterland</p>
+                <h1 className="mt-4 font-display text-[44px] leading-[0.98] tracking-tight sm:text-6xl lg:text-[96px] text-balance">
+                  Ein <em className="font-serif-soft italic text-muted-foreground">unverbindlicher</em> Termin.
                 </h1>
+                <p className="mt-6 max-w-2xl font-serif-soft text-2xl italic leading-snug text-accent sm:text-3xl">
+                  Ein neuer Blick auf Ihr Zuhause.
+                </p>
               </Reveal>
               <Reveal delay={120}>
-                <p className="mt-8 max-w-xl text-base leading-relaxed text-muted-foreground sm:text-lg">
+                <p className="mt-10 max-w-xl text-base leading-relaxed text-muted-foreground sm:text-lg">
                   Füllen Sie das Formular kurz aus — ich melde mich persönlich bei Ihnen, um einen passenden Termin in Greven, Münster oder im Münsterland zu finden.
                 </p>
               </Reveal>
             </div>
             <Reveal className="lg:col-span-5" delay={140}>
-              <div className="rounded-3xl border border-border bg-surface p-8">
-                <p className="text-[11px] uppercase tracking-[0.22em] text-muted-foreground">Direkter Kontakt</p>
-                <a href="tel:+4915112345678" className="mt-4 flex items-center gap-3 font-display text-xl hover:text-accent"><Phone size={18} className="text-accent" /> +49 (0) 151 12345678</a>
-                <a href="mailto:jasmin@hyla-muensterland.de" className="mt-3 flex items-center gap-3 font-display text-xl hover:text-accent"><Mail size={18} className="text-accent" /> jasmin@hyla-muensterland.de</a>
-                <p className="mt-3 flex items-center gap-3 text-sm text-muted-foreground"><MapPin size={16} className="text-accent" /> 48268 Greven · NRW</p>
+              <div className="rounded-3xl border border-border bg-surface p-8 sm:p-10">
+                <p className="text-[10px] uppercase tracking-[0.32em] text-muted-foreground">Direkter Kontakt</p>
+                <div className="mt-2 h-px w-10 bg-accent" />
+                <a href="tel:+4915112345678" className="mt-6 flex items-center gap-3 font-display text-2xl tracking-tight hover:text-accent" data-testid="termin-phone">
+                  <Phone size={18} className="text-accent" /> +49 (0) 151 12345678
+                </a>
+                <a href="mailto:jasmin@hyla-muensterland.de" className="mt-4 flex items-center gap-3 font-serif-soft text-xl italic hover:text-accent" data-testid="termin-email">
+                  <Mail size={18} className="text-accent" /> jasmin@hyla-muensterland.de
+                </a>
+                <p className="mt-5 flex items-center gap-3 text-sm text-muted-foreground">
+                  <MapPin size={16} className="text-accent" /> 48268 Greven · NRW
+                </p>
               </div>
             </Reveal>
           </div>

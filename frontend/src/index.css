@@ -120,6 +120,54 @@
         content: '';
         @apply h-px w-8 bg-accent;
     }
+    /* Editorial variant: stamped — no hairline, just a tiny dot + tracked label */
+    .eyebrow-stamp {
+        @apply inline-flex items-center gap-3 text-[10px] font-medium uppercase tracking-[0.32em] text-muted-foreground;
+    }
+    .eyebrow-stamp::before {
+        content: '';
+        @apply h-1.5 w-1.5 rotate-45 bg-accent;
+    }
+    /* Editorial variant: caps-serif — italic display caption, no line */
+    .eyebrow-serif {
+        font-family: 'Cormorant Garamond', Georgia, serif;
+        @apply italic text-base text-accent;
+        letter-spacing: 0.02em;
+    }
+    /* Vertical rotated label — for magazine column rules */
+    .label-vertical {
+        writing-mode: vertical-rl;
+        transform: rotate(180deg);
+        @apply text-[10px] font-medium uppercase tracking-[0.32em] text-muted-foreground;
+    }
+    /* Drop cap — first letter editorial treatment */
+    .drop-cap::first-letter {
+        font-family: 'Playfair Display', serif;
+        font-style: italic;
+        font-weight: 500;
+        font-size: 5.4rem;
+        line-height: 0.88;
+        float: left;
+        padding: 0.4rem 0.8rem 0 0;
+        color: hsl(var(--accent-deep));
+    }
+    /* Roman numeral, oversize editorial */
+    .roman {
+        font-family: 'Playfair Display', serif;
+        font-style: italic;
+        font-weight: 400;
+        color: hsl(var(--accent));
+        line-height: 0.85;
+    }
+    /* Editorial table-of-contents row with leader dots */
+    .leader-row {
+        @apply flex items-baseline gap-4;
+    }
+    .leader-row .leader {
+        flex: 1;
+        border-bottom: 1px dotted hsl(var(--border));
+        transform: translateY(-4px);
+    }
     .glass-nav {
         background: hsl(60 14% 98% / 0.72);
         backdrop-filter: saturate(180%) blur(18px);

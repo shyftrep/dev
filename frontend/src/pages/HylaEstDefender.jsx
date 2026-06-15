@@ -1,8 +1,23 @@
 import { Link } from "react-router-dom";
-import { ArrowRight, Droplets, Wind, Sparkles, Heart, ShieldCheck, Leaf, Users, Activity, Cpu, Gauge, Volume2 } from "lucide-react";
+import {
+  ArrowRight,
+  Droplets,
+  Wind,
+  Sparkles,
+  Heart,
+  ShieldCheck,
+  Leaf,
+  Users,
+  Activity,
+  Cpu,
+  Gauge,
+  Volume2,
+} from "lucide-react";
 import { Button } from "@/components/ui/button";
 import Reveal from "@/components/Reveal";
-import SectionHeading from "@/components/SectionHeading";
+import ChapterMark from "@/components/editorial/ChapterMark";
+import Rubrik from "@/components/editorial/Rubrik";
+import BentoTile from "@/components/editorial/BentoTile";
 import { FinalCTA } from "@/pages/Home";
 
 const PRODUCT_IMG = "https://images.unsplash.com/photo-1583847268964-b28dc8f51f92";
@@ -19,43 +34,37 @@ const specs = [
 ];
 
 const accessories = [
-  { name: "Ventus", desc: "Luftwäsche im stehenden Modus — leise, dauerhaft, frisch.", number: "01" },
-  { name: "Hand-Elektrobürste", desc: "Tiefenreinigung für Polster, Matratzen und Autositze.", number: "02" },
-  { name: "Nimbus", desc: "Aromatherapie. Frischer Duft in jedem Raum.", number: "03" },
-  { name: "Rapida", desc: "Schnelle Bodenreinigung für Hartböden — ohne Wischmop.", number: "04" },
-  { name: "Duster", desc: "Präzise Staubentfernung an empfindlichen Oberflächen.", number: "05" },
-  { name: "Fensterreinigung", desc: "Streifenfrei. Schnell. Professionelles Ergebnis.", number: "06" },
-];
-
-const audience = [
-  { icon: Users, title: "Familien", desc: "Saubere Räume für ein gesundes Aufwachsen." },
-  { icon: Heart, title: "Haustierbesitzer", desc: "Tierhaare, Gerüche, Allergene — sicher gebunden." },
-  { icon: ShieldCheck, title: "Allergiker", desc: "Spürbar reinere Raumluft, jeden Tag." },
-  { icon: Leaf, title: "Gesundheitsbewusste", desc: "Wohlbefinden beginnt zuhause." },
+  { name: "Ventus", desc: "Luftwäsche im stehenden Modus — leise, dauerhaft, frisch." },
+  { name: "Hand-Elektrobürste", desc: "Tiefenreinigung für Polster, Matratzen und Autositze." },
+  { name: "Nimbus", desc: "Aromatherapie. Frischer Duft in jedem Raum." },
+  { name: "Rapida", desc: "Schnelle Bodenreinigung für Hartböden — ohne Wischmop." },
+  { name: "Duster", desc: "Präzise Staubentfernung an empfindlichen Oberflächen." },
+  { name: "Fensterreinigung", desc: "Streifenfrei. Schnell. Professionelles Ergebnis." },
 ];
 
 export default function HylaEstDefender() {
   return (
     <div>
-      {/* HERO */}
-      <section className="relative overflow-hidden pt-32 md:pt-44">
+      {/* ───────── HERO — wordmark over image, editorial ───────── */}
+      <section className="relative overflow-hidden pt-28 md:pt-36" data-testid="prod-hero">
         <div className="container-wide">
           <Reveal>
-            <p className="eyebrow">HYLA EST Defender · Premium-Reinigung</p>
-            <h1 className="mt-6 font-display text-[44px] leading-[1.02] tracking-tight sm:text-6xl lg:text-[88px] text-balance max-w-5xl">
-              Luftwäsche statt <span className="italic text-muted-foreground">Luftverschmutzung.</span>
+            <p className="eyebrow-serif">HYLA EST Defender · Premium-Reinigung</p>
+            <h1 className="mt-4 font-display text-[44px] leading-[0.98] tracking-tight sm:text-7xl lg:text-[120px] text-balance max-w-5xl">
+              Luftwäsche <em className="font-serif-soft italic text-muted-foreground">statt</em> Luftverschmutzung.
             </h1>
           </Reveal>
           <Reveal delay={120}>
-            <p className="mt-8 max-w-2xl text-base leading-relaxed text-muted-foreground sm:text-lg">
+            <p className="mt-10 max-w-2xl text-base leading-relaxed text-muted-foreground sm:text-lg">
               Der HYLA EST Defender ist mehr als ein Staubsauger. Er reinigt Ihre Böden, Ihre Polster — und vor allem Ihre Raumluft. Mit reinem Wasser als Filter.
             </p>
           </Reveal>
 
+          {/* Hero image with floating spec tiles */}
           <Reveal delay={180}>
             <div className="mt-16 relative overflow-hidden rounded-[2.5rem] border border-border bg-surface">
               <img src={PRODUCT_IMG} alt="HYLA EST Defender in modernem Wohnraum" className="h-[460px] w-full object-cover md:h-[680px]" />
-              <div className="absolute inset-0 bg-gradient-to-t from-background/40 via-transparent to-transparent" />
+              <div className="absolute inset-0 bg-gradient-to-t from-foreground/50 via-transparent to-transparent" />
               <div className="absolute inset-x-0 bottom-0 p-8 md:p-14">
                 <div className="grid gap-4 md:grid-cols-3">
                   {[
@@ -63,8 +72,8 @@ export default function HylaEstDefender() {
                     { k: "Made in", v: "Premium Technologie" },
                     { k: "Für", v: "Boden · Luft · Polster" },
                   ].map((t) => (
-                    <div key={t.k} className="rounded-2xl border border-border bg-background/85 p-5 backdrop-blur">
-                      <p className="text-[10px] uppercase tracking-[0.22em] text-muted-foreground">{t.k}</p>
+                    <div key={t.k} className="rounded-2xl border border-background/30 bg-background/90 p-5 backdrop-blur">
+                      <p className="text-[10px] uppercase tracking-[0.32em] text-muted-foreground">{t.k}</p>
                       <p className="mt-2 font-display text-xl tracking-tight">{t.v}</p>
                     </div>
                   ))}
@@ -75,72 +84,78 @@ export default function HylaEstDefender() {
         </div>
       </section>
 
-      {/* HOW IT WORKS */}
-      <section className="py-28 md:py-40">
-        <div className="container-wide">
+      {/* ───────── HOW IT WORKS — vertical narrative timeline (no grid of cards) ───────── */}
+      <section className="py-32 md:py-44" data-testid="prod-how">
+        <div className="container-narrow">
           <Reveal>
-            <SectionHeading
-              eyebrow="Die Technologie"
-              title="So funktioniert die Wasserfilter-Technologie."
-              subtitle="Eingesaugte Luft wird durch ein Wasserbad geleitet. Partikel bleiben im Wasser. Die gereinigte Luft strömt zurück in den Raum — ein natürlicher Kreislauf."
-            />
+            <ChapterMark numeral="I" label="Die Technologie" />
+          </Reveal>
+          <Reveal delay={120}>
+            <h2 className="mt-10 font-display text-4xl leading-[1.05] tracking-tight sm:text-5xl lg:text-[56px] text-balance">
+              So funktioniert die <em className="font-serif-soft italic text-accent">Wasserfilter-Technologie.</em>
+            </h2>
+            <p className="mt-6 max-w-xl text-base leading-relaxed text-muted-foreground">
+              Eingesaugte Luft wird durch ein Wasserbad geleitet. Partikel bleiben im Wasser. Die gereinigte Luft strömt zurück in den Raum — ein natürlicher Kreislauf.
+            </p>
           </Reveal>
 
-          <div className="mt-20 grid grid-cols-1 gap-px overflow-hidden rounded-3xl border border-border bg-border md:grid-cols-3">
+          <div className="mt-20 relative space-y-20 border-l border-border pl-10 sm:pl-14">
             {[
-              { step: "01", title: "Luft", desc: "Partikelhaltige Raumluft wird in das Gerät geführt.", icon: Wind },
-              { step: "02", title: "Wasser", desc: "Schmutz, Pollen, Allergene binden sich im Wasserfilter.", icon: Droplets },
-              { step: "03", title: "Saubere Luft", desc: "Gereinigte, befeuchtete Luft kehrt in den Raum zurück.", icon: Sparkles },
+              { step: "01", title: "Luft", desc: "Partikelhaltige Raumluft wird durch das System geführt. Sog, der Hausstaub, Pollen, Tierhaare und Mikropartikel mitreißt.", icon: Wind },
+              { step: "02", title: "Wasser", desc: "Im Wasserbad binden sich die Partikel. Allergene und Feinstaub bleiben gefangen — sichtbar im Wasser.", icon: Droplets },
+              { step: "03", title: "Saubere Luft", desc: "Befeuchtete, gereinigte Luft kehrt zurück in den Raum. Spürbar frischer, jeden Tag.", icon: Sparkles },
             ].map((s, i) => (
-              <Reveal key={s.step} delay={i * 100} className="flex">
-                <div className="flex w-full flex-col bg-background p-10">
-                  <span className="number-mark text-sm">{s.step}</span>
-                  <s.icon size={28} strokeWidth={1.3} className="mt-12 text-accent" />
-                  <h3 className="mt-12 font-display text-3xl tracking-tight">{s.title}</h3>
-                  <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{s.desc}</p>
+              <Reveal key={s.step}>
+                <div className="relative">
+                  <span className="absolute -left-[60px] top-1 flex h-10 w-10 items-center justify-center rounded-full border border-border bg-background sm:-left-[68px]">
+                    <s.icon size={16} strokeWidth={1.5} className="text-accent" />
+                  </span>
+                  <div className="flex items-baseline gap-5">
+                    <span className="number-mark text-xl">{s.step}</span>
+                    <h3 className="font-display text-4xl tracking-tight sm:text-5xl lg:text-6xl">{s.title}</h3>
+                  </div>
+                  <p className="mt-6 max-w-xl text-[17px] leading-[1.75] text-foreground/85">{s.desc}</p>
                 </div>
               </Reveal>
             ))}
           </div>
 
-          {/* Flow visualisation */}
+          {/* horizontal flow visualisation */}
           <Reveal>
-            <div className="mt-16 hidden items-center justify-between rounded-3xl border border-border bg-surface/60 px-12 py-10 md:flex">
-              <span className="font-display text-2xl italic text-muted-foreground">Luft</span>
-              <div className="h-px flex-1 bg-gradient-to-r from-muted-foreground/30 via-accent to-muted-foreground/30 mx-8" />
+            <div className="mt-20 hidden items-center justify-between rounded-3xl border border-border bg-surface/60 px-12 py-10 md:flex">
+              <span className="font-serif-soft text-3xl italic text-muted-foreground">Luft</span>
+              <div className="mx-8 h-px flex-1 bg-gradient-to-r from-muted-foreground/30 via-accent to-muted-foreground/30" />
               <span className="font-display text-2xl">Wasser</span>
-              <div className="h-px flex-1 bg-gradient-to-r from-muted-foreground/30 via-accent to-muted-foreground/30 mx-8" />
-              <span className="font-display text-2xl italic text-muted-foreground">saubere Luft</span>
+              <div className="mx-8 h-px flex-1 bg-gradient-to-r from-muted-foreground/30 via-accent to-muted-foreground/30" />
+              <span className="font-serif-soft text-3xl italic text-foreground">saubere Luft</span>
             </div>
           </Reveal>
         </div>
       </section>
 
-      {/* SPECS */}
-      <section className="bg-surface py-28 md:py-40">
+      {/* ───────── SPECS — split rubrik with table ───────── */}
+      <section className="bg-surface py-32 md:py-44" data-testid="prod-specs">
         <div className="container-wide grid gap-16 lg:grid-cols-12">
           <div className="lg:col-span-5">
             <Reveal>
-              <p className="eyebrow">Technische Daten</p>
-              <h2 className="mt-6 font-display text-4xl leading-[1.05] tracking-tight sm:text-5xl text-balance">
-                Präzision in jedem Detail.
-              </h2>
-              <p className="mt-6 max-w-md text-base leading-relaxed text-muted-foreground">
-                Hochwertige Materialien, kompromisslose Verarbeitung und eine Technologie, die seit Jahrzehnten weiterentwickelt wird.
-              </p>
-              <div className="mt-10 grid grid-cols-2 gap-4">
-                {[
-                  { icon: Cpu, label: "Smart Filter" },
-                  { icon: Gauge, label: "Hohe Saugkraft" },
-                  { icon: Volume2, label: "Leiser Betrieb" },
-                  { icon: Activity, label: "Energieeffizient" },
-                ].map((c) => (
-                  <div key={c.label} className="flex items-center gap-3 rounded-xl border border-border bg-background p-4">
-                    <c.icon size={16} className="text-accent" />
-                    <span className="text-sm">{c.label}</span>
-                  </div>
-                ))}
-              </div>
+              <Rubrik label="Technische Daten" kicker="In jedem Detail" title={<>Präzision <em className="font-serif-soft italic text-muted-foreground">in jedem Detail.</em></>}>
+                <p className="mt-8 max-w-md text-base leading-relaxed text-muted-foreground">
+                  Hochwertige Materialien, kompromisslose Verarbeitung und eine Technologie, die seit Jahrzehnten weiterentwickelt wird.
+                </p>
+                <div className="mt-10 grid grid-cols-2 gap-4">
+                  {[
+                    { icon: Cpu, label: "Smart Filter" },
+                    { icon: Gauge, label: "Hohe Saugkraft" },
+                    { icon: Volume2, label: "Leiser Betrieb" },
+                    { icon: Activity, label: "Energieeffizient" },
+                  ].map((c) => (
+                    <div key={c.label} className="flex items-center gap-3 rounded-xl border border-border bg-background p-4">
+                      <c.icon size={16} className="text-accent" />
+                      <span className="text-sm">{c.label}</span>
+                    </div>
+                  ))}
+                </div>
+              </Rubrik>
             </Reveal>
           </div>
           <div className="lg:col-span-7">
@@ -150,7 +165,7 @@ export default function HylaEstDefender() {
                   <tbody className="divide-y divide-border">
                     {specs.map((s) => (
                       <tr key={s.label} className="transition-colors hover:bg-surface">
-                        <td className="w-1/2 px-8 py-6 text-xs uppercase tracking-[0.22em] text-muted-foreground">{s.label}</td>
+                        <td className="w-1/2 px-8 py-6 text-[10px] uppercase tracking-[0.32em] text-muted-foreground">{s.label}</td>
                         <td className="px-8 py-6 font-display text-xl tracking-tight">{s.value}</td>
                       </tr>
                     ))}
@@ -162,87 +177,82 @@ export default function HylaEstDefender() {
         </div>
       </section>
 
-      {/* ACCESSORIES */}
-      <section className="py-28 md:py-40">
-        <div className="container-wide">
+      {/* ───────── ACCESSORIES — editorial list with leader dots ───────── */}
+      <section className="py-32 md:py-44" data-testid="prod-acc">
+        <div className="container-narrow">
           <Reveal>
-            <SectionHeading
-              eyebrow="Das Zubehör"
-              title="Ein System. Endlose Möglichkeiten."
-              subtitle="Jedes Zubehör ist auf den HYLA EST Defender abgestimmt — für jede Oberfläche, jede Situation, jeden Raum."
-            />
-          </Reveal>
-          <div className="mt-16 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
-            {accessories.map((a, i) => (
-              <Reveal key={a.name} delay={i * 60}>
-                <article className="group premium-card flex h-full flex-col p-8">
-                  <div className="flex items-start justify-between">
-                    <span className="number-mark text-sm">{a.number}</span>
-                    <span className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-border text-accent transition-all duration-500 group-hover:bg-accent group-hover:text-accent-foreground group-hover:rotate-45">
-                      <ArrowRight size={14} />
-                    </span>
-                  </div>
-                  <div className="mt-20">
-                    <h3 className="font-display text-2xl tracking-tight">{a.name}</h3>
-                    <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{a.desc}</p>
-                  </div>
-                  <div className="hairline mt-8" />
-                  <p className="mt-auto pt-6 text-[11px] uppercase tracking-[0.22em] text-muted-foreground">HYLA Zubehör</p>
-                </article>
-              </Reveal>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* AUDIENCE */}
-      <section className="relative overflow-hidden bg-surface py-28 md:py-40">
-        <div className="container-wide grid items-center gap-16 lg:grid-cols-12">
-          <Reveal className="lg:col-span-5">
-            <p className="eyebrow">Für wen</p>
-            <h2 className="mt-6 font-display text-4xl leading-[1.05] tracking-tight sm:text-5xl text-balance">
-              Für Menschen, die zuhause genau hinschauen.
+            <ChapterMark numeral="II" label="Das Zubehör" />
+            <h2 className="mt-10 font-display text-4xl leading-[1.05] tracking-tight sm:text-5xl lg:text-[56px] text-balance">
+              Ein System. <em className="font-serif-soft italic text-muted-foreground">Endlose Möglichkeiten.</em>
             </h2>
-            <p className="mt-6 max-w-md text-base leading-relaxed text-muted-foreground">
-              Ob Familie, Tierhaushalt oder Allergiker — der HYLA EST Defender ist für alle gemacht, die ihre Raumluft und ihr Wohlbefinden ernst nehmen.
+            <p className="mt-6 max-w-xl text-base leading-relaxed text-muted-foreground">
+              Jedes Zubehör ist auf den HYLA EST Defender abgestimmt — für jede Oberfläche, jede Situation, jeden Raum.
             </p>
-            <div className="mt-10">
-              <Button asChild size="lg" variant="gold"><Link to="/termin">Vorführung anfragen <ArrowRight size={16} /></Link></Button>
-            </div>
           </Reveal>
-          <div className="lg:col-span-7 grid grid-cols-1 gap-6 sm:grid-cols-2">
-            {audience.map((a, i) => (
-              <Reveal key={a.title} delay={i * 100}>
-                <div className="premium-card flex h-full flex-col p-8">
-                  <a.icon size={20} strokeWidth={1.4} className="text-accent" />
-                  <h3 className="mt-12 font-display text-2xl tracking-tight">{a.title}</h3>
-                  <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{a.desc}</p>
-                </div>
-              </Reveal>
-            ))}
+
+          <Reveal>
+            <ul className="mt-16 divide-y divide-border border-y border-border">
+              {accessories.map((a, i) => (
+                <li key={a.name} className="group grid grid-cols-12 items-baseline gap-3 py-7 transition-colors hover:bg-surface/40">
+                  <span className="col-span-2 number-mark text-base sm:col-span-1">{String(i + 1).padStart(2, "0")}</span>
+                  <h3 className="col-span-10 font-display text-2xl tracking-tight sm:col-span-3 sm:text-3xl">{a.name}</h3>
+                  <span className="col-span-12 hidden flex-1 border-b border-dotted border-border translate-y-[-6px] sm:col-span-5 sm:block" />
+                  <p className="col-span-12 text-sm leading-relaxed text-muted-foreground sm:col-span-3 sm:text-right sm:text-[15px]">{a.desc}</p>
+                </li>
+              ))}
+            </ul>
+          </Reveal>
+        </div>
+      </section>
+
+      {/* ───────── AUDIENCE — bento with mixed tones ───────── */}
+      <section className="bg-foreground py-32 md:py-44 text-background" data-testid="prod-audience">
+        <div className="container-wide">
+          <div className="grid items-end gap-12 lg:grid-cols-12">
+            <Reveal className="lg:col-span-7">
+              <p className="eyebrow-serif text-accent">Für wen</p>
+              <h2 className="mt-4 font-display text-5xl leading-[1.02] tracking-tight sm:text-6xl lg:text-[80px] text-balance">
+                Für Menschen, die zuhause <em className="font-serif-soft italic text-accent">genau hinschauen.</em>
+              </h2>
+            </Reveal>
+            <Reveal className="lg:col-span-4 lg:col-start-9" delay={120}>
+              <p className="text-base leading-relaxed text-background/70">
+                Ob Familie, Tierhaushalt oder Allergiker — der HYLA EST Defender ist für alle gemacht, die ihre Raumluft und ihr Wohlbefinden ernst nehmen.
+              </p>
+              <Button asChild size="lg" variant="gold" className="mt-8" data-testid="prod-cta-termin-1">
+                <Link to="/termin">Vorführung anfragen <ArrowRight size={16} /></Link>
+              </Button>
+            </Reveal>
+          </div>
+
+          <div className="mt-20 grid grid-cols-1 gap-6 md:grid-cols-12">
+            <Reveal className="md:col-span-5"><BentoTile tone="gold" icon={Users} number="01" title="Familien" desc="Saubere Räume für ein gesundes Aufwachsen." className="h-full min-h-[260px]" /></Reveal>
+            <Reveal className="md:col-span-7" delay={100}><BentoTile tone="cream" icon={Heart} number="02" title="Haustierbesitzer" desc="Tierhaare, Gerüche, Allergene — sicher gebunden. Kein Aufwirbeln, kein Geruch — der Wasserfilter hält alles zurück." className="h-full min-h-[260px]" /></Reveal>
+            <Reveal className="md:col-span-7" delay={160}><BentoTile tone="sand" icon={ShieldCheck} number="03" title="Allergiker" desc="Pollen, Feinstaub und Hausstaubmilben-Allergene werden zuverlässig im Wasser gebunden. Spürbar reinere Raumluft, jeden Tag." className="h-full min-h-[260px]" /></Reveal>
+            <Reveal className="md:col-span-5" delay={220}><BentoTile tone="sage" icon={Leaf} number="04" title="Gesundheitsbewusste" desc="Wohlbefinden beginnt zuhause." className="h-full min-h-[260px]" /></Reveal>
           </div>
         </div>
       </section>
 
-      {/* LOCAL DEMO */}
-      <section className="py-28 md:py-40">
+      {/* ───────── LOCAL DEMO ───────── */}
+      <section className="py-32 md:py-44" data-testid="prod-local">
         <div className="container-wide grid items-center gap-16 lg:grid-cols-2">
           <Reveal>
             <div className="overflow-hidden rounded-[2rem] border border-border">
-              <img src={FAMILY_IMG} alt="Familie in modernem Zuhause" className="h-[560px] w-full object-cover" />
+              <img src={FAMILY_IMG} alt="Familie in modernem Zuhause Münsterland" className="h-[560px] w-full object-cover" />
             </div>
           </Reveal>
           <Reveal delay={120}>
-            <p className="eyebrow">HYLA Vorführung in Greven und Umgebung</p>
-            <h2 className="mt-6 font-display text-4xl leading-tight tracking-tight sm:text-5xl text-balance">
-              Erleben Sie den HYLA live — bei Ihnen zuhause.
+            <p className="eyebrow-stamp">HYLA Vorführung · Greven &amp; Umgebung</p>
+            <h2 className="mt-6 font-display text-4xl leading-tight tracking-tight sm:text-5xl lg:text-6xl text-balance">
+              Erleben Sie den HYLA <em className="font-serif-soft italic text-accent">live</em> — bei Ihnen zuhause.
             </h2>
             <p className="mt-6 max-w-xl text-base leading-relaxed text-muted-foreground">
               Sie möchten den HYLA EST Defender nicht nur online sehen, sondern selbst erleben? Als HYLA Beraterin für Greven, Münster, Emsdetten, Rheine und das gesamte Münsterland biete ich persönliche Vorführungen direkt bei Ihnen zuhause an.
             </p>
             <div className="mt-10 flex flex-wrap gap-4">
-              <Button asChild size="lg" variant="default"><Link to="/termin">Termin vereinbaren <ArrowRight size={16} /></Link></Button>
-              <Button asChild size="lg" variant="outline"><Link to="/ueber-mich">Mehr über Jasmin</Link></Button>
+              <Button asChild size="lg" variant="default" data-testid="prod-cta-termin-2"><Link to="/termin">Termin vereinbaren <ArrowRight size={16} /></Link></Button>
+              <Button asChild size="lg" variant="outline" data-testid="prod-cta-ueber"><Link to="/ueber-mich">Mehr über Jasmin</Link></Button>
             </div>
           </Reveal>
         </div>
